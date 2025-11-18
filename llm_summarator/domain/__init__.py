@@ -1,0 +1,1 @@
+from llm_summarator.domain.description_summarizer import SummarizeRequest, SummarizeResponse

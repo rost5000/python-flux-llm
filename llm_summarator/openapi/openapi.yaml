@@ -1,0 +1,108 @@
+openapi: 3.0.3
+info:
+  description: "This API provides an endpoint to generate a concise summary from a\
+    \ given block of text. \nIt leverages a machine learning model to perform the\
+    \ summarization."
+  title: Text Summarization API
+  version: 1.0.0
+servers:
+- description: Development server
+  url: http://localhost:8080/api/v1
+paths:
+  /summarize:
+    post:
+      description: Accepts a JSON object with a text field and returns a summarized
+        version of the text.
+      operationId: summarize_text
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SummarizationRequest'
+        description: The text to be summarized.
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SummarizationResponse'
+          description: Successfully generated summary.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Bad Request - The request is malformed or the text is empty.
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Internal Server Error - An error occurred during summarization.
+      summary: Generate a summary from text
+      x-openapi-router-controller: llm_summarator.infrastructure.presentation.controller.default_controller
+components:
+  schemas:
+    SummarizationRequest:
+      example:
+        text: "The resort Southern Palms Beach Club & Resort is located only around\
+          \ 230 m from the nearest bars and restaurants. The nearest town is Bridgetown.\
+          \ In the vicinity of the hotel are a number of shopping facilities and a\
+          \ supermarket. For evening dancing you will find a nightclub in a distance\
+          \ of approx. 500 m. The following attractions can be reached from the hotel:\
+          \ Caribbean Wax Museum and Barbados Museum & historical Society. For mobility\
+          \ there is a taxi rank (around 10 m away). The airport (BGI) is approx.\
+          \ 10 km away. The hotel and airport are linked by a shuttle (for a fee)."
+      properties:
+        text:
+          description: The text content to be summarized.
+          example: "The resort Southern Palms Beach Club & Resort is located only\
+            \ around 230 m from the nearest bars and restaurants. The nearest town\
+            \ is Bridgetown. In the vicinity of the hotel are a number of shopping\
+            \ facilities and a supermarket. For evening dancing you will find a nightclub\
+            \ in a distance of approx. 500 m. The following attractions can be reached\
+            \ from the hotel: Caribbean Wax Museum and Barbados Museum & historical\
+            \ Society. For mobility there is a taxi rank (around 10 m away). The airport\
+            \ (BGI) is approx. 10 km away. The hotel and airport are linked by a shuttle\
+            \ (for a fee)."
+          title: text
+          type: string
+      required:
+      - text
+      title: SummarizationRequest
+      type: object
+    SummarizationResponse:
+      example:
+        summary: The Southern Palms Beach Club & Resort is located 230 m from the
+          nearest bars and restaurants. The nearest town is Bridgetown. The airport
+          (BGI) is approx. 10 km away.
+      properties:
+        summary:
+          description: The generated summary of the input text.
+          example: The Southern Palms Beach Club & Resort is located 230 m from the
+            nearest bars and restaurants. The nearest town is Bridgetown. The airport
+            (BGI) is approx. 10 km away.
+          title: summary
+          type: string
+      title: SummarizationResponse
+      type: object
+    Error:
+      example:
+        code: 0
+        message: message
+      properties:
+        code:
+          description: The HTTP status code.
+          format: int32
+          title: code
+          type: integer
+        message:
+          description: A human-readable error message.
+          title: message
+          type: string
+      required:
+      - code
+      - message
+      title: Error
+      type: object

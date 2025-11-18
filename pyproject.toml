@@ -1,0 +1,31 @@
+[build-system]
+# These are the assumed default build requirements from pip:
+# https://pip.pypa.io/en/stable/reference/pip/#pep-517-and-518-support
+requires = ["setuptools>=43.0.0", "wheel", "openapi-generator-cli==7.17.0", "openapi-generator-cli[jdk4py]"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm_summarizer"
+version = "1.0.0"
+
+requires-python = ">= 3.8"
+dependencies = [
+    "connexion>=2.0.2",
+    "swagger-ui-bundle>=0.0.2",
+    "python_dateutil>=2.6.0",
+    "connexion[swagger-ui] >= 2.6.0; python_version>='3.6'",
+    "connexion[swagger-ui] <= 2.3.0; python_version=='3.5' or python_version=='3.4'",
+    "connexion[swagger-ui] <= 2.14.2; python_version>'3.4'",
+    "werkzeug == 0.16.1; python_version=='3.5' or python_version=='3.4'",
+    "swagger-ui-bundle >= 0.0.2",
+    "python_dateutil >= 2.6.0",
+    "setuptools >= 21.0.0",
+    "Flask >= 2.1.1",
+    "torch >= 2.8.0",
+    "transformers >= 4.27.0",
+]
+[project.optional-dependencies]
+openapi = ["openapi-generator-cli==7.17.0", "openapi-generator-cli[jdk4py]"]
+[project.scripts]
+llm_summarator-cli = "llm_summarator.__main__:main"
+
